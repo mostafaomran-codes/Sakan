@@ -28,6 +28,83 @@ namespace Sakan.DAL.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "AspNetRoles",
+                columns: table => new
+                {
+                    Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                    NormalizedName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                    ConcurrencyStamp = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetRoles", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AspNetUsers",
+                columns: table => new
+                {
+                    Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    FullName = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: false),
+                    DisplayName = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    Gender = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: true),
+                    ProfileImageKey = table.Column<string>(type: "nvarchar(300)", maxLength: 300, nullable: true),
+                    IdentityVerifiedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    IdentityVerifiedById = table.Column<string>(type: "nvarchar(450)", nullable: true),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false),
+                    CreatedBy = table.Column<string>(type: "nvarchar(450)", nullable: true),
+                    ModifiedBy = table.Column<string>(type: "nvarchar(450)", nullable: true),
+                    DeletedBy = table.Column<string>(type: "nvarchar(450)", nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: true, defaultValueSql: "SYSUTCDATETIME()"),
+                    ModifiedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    UserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                    NormalizedUserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                    Email = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                    NormalizedEmail = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                    EmailConfirmed = table.Column<bool>(type: "bit", nullable: false),
+                    PasswordHash = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    SecurityStamp = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ConcurrencyStamp = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    PhoneNumberConfirmed = table.Column<bool>(type: "bit", nullable: false),
+                    TwoFactorEnabled = table.Column<bool>(type: "bit", nullable: false),
+                    LockoutEnd = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
+                    LockoutEnabled = table.Column<bool>(type: "bit", nullable: false),
+                    AccessFailedCount = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetUsers", x => x.Id);
+                    table.CheckConstraint("CK_AspNetUsers_Gender", "[Gender] IS NULL OR [Gender] IN ('Male','Female')");
+                    table.ForeignKey(
+                        name: "FK_AspNetUsers_AspNetUsers_CreatedBy",
+                        column: x => x.CreatedBy,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_AspNetUsers_AspNetUsers_DeletedBy",
+                        column: x => x.DeletedBy,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_AspNetUsers_AspNetUsers_IdentityVerifiedById",
+                        column: x => x.IdentityVerifiedById,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_AspNetUsers_AspNetUsers_ModifiedBy",
+                        column: x => x.ModifiedBy,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "CancellationPolicies",
                 columns: table => new
                 {
@@ -43,76 +120,107 @@ namespace Sakan.DAL.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Users",
-                columns: table => new
-                {
-                    ID = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    FullName = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: false),
-                    DisplayName = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    Email = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: false),
-                    PhoneNumber = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: true),
-                    PasswordHash = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
-                    Gender = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: true),
-                    ProfileImageKey = table.Column<string>(type: "nvarchar(300)", maxLength: 300, nullable: true),
-                    IdentityVerifiedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    IdentityVerifiedById = table.Column<string>(type: "nvarchar(450)", nullable: true),
-                    IsActive = table.Column<bool>(type: "bit", nullable: false),
-                    CreatedBy = table.Column<string>(type: "nvarchar(450)", nullable: true),
-                    ModifiedBy = table.Column<string>(type: "nvarchar(450)", nullable: true),
-                    DeletedBy = table.Column<string>(type: "nvarchar(450)", nullable: true),
-                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: true, defaultValueSql: "SYSUTCDATETIME()"),
-                    ModifiedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Users", x => x.ID);
-                    table.CheckConstraint("CK_Users_Gender", "[Gender] IS NULL OR [Gender] IN ('Male','Female')");
-                    table.ForeignKey(
-                        name: "FK_Users_Users_CreatedBy",
-                        column: x => x.CreatedBy,
-                        principalTable: "Users",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_Users_Users_DeletedBy",
-                        column: x => x.DeletedBy,
-                        principalTable: "Users",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_Users_Users_IdentityVerifiedById",
-                        column: x => x.IdentityVerifiedById,
-                        principalTable: "Users",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_Users_Users_ModifiedBy",
-                        column: x => x.ModifiedBy,
-                        principalTable: "Users",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Restrict);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "CancellationPolicyRules",
+                name: "AspNetRoleClaims",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    PolicyId = table.Column<int>(type: "int", nullable: false),
-                    MinHoursBeforeCheckIn = table.Column<int>(type: "int", nullable: false),
-                    RefundPercentage = table.Column<decimal>(type: "decimal(5,2)", precision: 5, scale: 2, nullable: false)
+                    RoleId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    ClaimType = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ClaimValue = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_CancellationPolicyRules", x => x.Id);
-                    table.CheckConstraint("CK_CancellationPolicyRule_Hours", "[MinHoursBeforeCheckIn] >= 0");
-                    table.CheckConstraint("CK_CancellationPolicyRule_Refund", "[RefundPercentage] BETWEEN 0 AND 100");
+                    table.PrimaryKey("PK_AspNetRoleClaims", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_CancellationPolicyRules_CancellationPolicies_PolicyId",
-                        column: x => x.PolicyId,
-                        principalTable: "CancellationPolicies",
+                        name: "FK_AspNetRoleClaims_AspNetRoles_RoleId",
+                        column: x => x.RoleId,
+                        principalTable: "AspNetRoles",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AspNetUserClaims",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    ClaimType = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ClaimValue = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetUserClaims", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_AspNetUserClaims_AspNetUsers_UserId",
+                        column: x => x.UserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AspNetUserLogins",
+                columns: table => new
+                {
+                    LoginProvider = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    ProviderKey = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    ProviderDisplayName = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetUserLogins", x => new { x.LoginProvider, x.ProviderKey });
+                    table.ForeignKey(
+                        name: "FK_AspNetUserLogins_AspNetUsers_UserId",
+                        column: x => x.UserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AspNetUserRoles",
+                columns: table => new
+                {
+                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    RoleId = table.Column<string>(type: "nvarchar(450)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetUserRoles", x => new { x.UserId, x.RoleId });
+                    table.ForeignKey(
+                        name: "FK_AspNetUserRoles_AspNetRoles_RoleId",
+                        column: x => x.RoleId,
+                        principalTable: "AspNetRoles",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_AspNetUserRoles_AspNetUsers_UserId",
+                        column: x => x.UserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AspNetUserTokens",
+                columns: table => new
+                {
+                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    LoginProvider = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    Value = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetUserTokens", x => new { x.UserId, x.LoginProvider, x.Name });
+                    table.ForeignKey(
+                        name: "FK_AspNetUserTokens_AspNetUsers_UserId",
+                        column: x => x.UserId,
+                        principalTable: "AspNetUsers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -134,10 +242,10 @@ namespace Sakan.DAL.Migrations
                 {
                     table.PrimaryKey("PK_AuditLogs", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_AuditLogs_Users_ActorId",
+                        name: "FK_AuditLogs_AspNetUsers_ActorId",
                         column: x => x.ActorId,
-                        principalTable: "Users",
-                        principalColumn: "ID",
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                 });
 
@@ -163,16 +271,16 @@ namespace Sakan.DAL.Migrations
                     table.CheckConstraint("CK_IdentityVerifications_DocumentType", "[DocumentType] IN ('NationalId','Passport')");
                     table.CheckConstraint("CK_IdentityVerifications_Status", "[Status] IN ('Pending','Approved','Rejected')");
                     table.ForeignKey(
-                        name: "FK_IdentityVerifications_Users_ReviewedById",
+                        name: "FK_IdentityVerifications_AspNetUsers_ReviewedById",
                         column: x => x.ReviewedById,
-                        principalTable: "Users",
-                        principalColumn: "ID",
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_IdentityVerifications_Users_UserId",
+                        name: "FK_IdentityVerifications_AspNetUsers_UserId",
                         column: x => x.UserId,
-                        principalTable: "Users",
-                        principalColumn: "ID",
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                 });
 
@@ -197,10 +305,10 @@ namespace Sakan.DAL.Migrations
                     table.CheckConstraint("CK_PaymentMethods_ExpiryMonth", "[ExpiryMonth] IS NULL OR [ExpiryMonth] BETWEEN 1 AND 12");
                     table.CheckConstraint("CK_PaymentMethods_MethodType", "[MethodType] IN ('Card','Wallet')");
                     table.ForeignKey(
-                        name: "FK_PaymentMethods_Users_UserId",
+                        name: "FK_PaymentMethods_AspNetUsers_UserId",
                         column: x => x.UserId,
-                        principalTable: "Users",
-                        principalColumn: "ID",
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                 });
 
@@ -228,11 +336,34 @@ namespace Sakan.DAL.Migrations
                     table.CheckConstraint("CK_Property_PropertyType", "[PropertyType] IN ('Apartment','House','Villa','Studio','Hotel','Other')");
                     table.CheckConstraint("CK_Property_RentalMode", "[RentalMode] IN ('EntireProperty','SeparateRooms')");
                     table.ForeignKey(
-                        name: "FK_Properties_Users_HostId",
+                        name: "FK_Properties_AspNetUsers_HostId",
                         column: x => x.HostId,
-                        principalTable: "Users",
-                        principalColumn: "ID",
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "CancellationPolicyRules",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    PolicyId = table.Column<int>(type: "int", nullable: false),
+                    MinHoursBeforeCheckIn = table.Column<int>(type: "int", nullable: false),
+                    RefundPercentage = table.Column<decimal>(type: "decimal(5,2)", precision: 5, scale: 2, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CancellationPolicyRules", x => x.Id);
+                    table.CheckConstraint("CK_CancellationPolicyRule_Hours", "[MinHoursBeforeCheckIn] >= 0");
+                    table.CheckConstraint("CK_CancellationPolicyRule_Refund", "[RefundPercentage] BETWEEN 0 AND 100");
+                    table.ForeignKey(
+                        name: "FK_CancellationPolicyRules_CancellationPolicies_PolicyId",
+                        column: x => x.PolicyId,
+                        principalTable: "CancellationPolicies",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -438,6 +569,18 @@ namespace Sakan.DAL.Migrations
                     table.PrimaryKey("PK_Bookings", x => x.Id);
                     table.CheckConstraint("CK_Booking_CheckOut_After_CheckIn", "[CheckOut] > [CheckIn]");
                     table.ForeignKey(
+                        name: "FK_Bookings_AspNetUsers_CancelledById",
+                        column: x => x.CancelledById,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_Bookings_AspNetUsers_GuestId",
+                        column: x => x.GuestId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
                         name: "FK_Bookings_CancellationPolicies_CancellationPolicyId",
                         column: x => x.CancellationPolicyId,
                         principalTable: "CancellationPolicies",
@@ -448,18 +591,6 @@ namespace Sakan.DAL.Migrations
                         column: x => x.ListingId,
                         principalTable: "Listings",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_Bookings_Users_CancelledById",
-                        column: x => x.CancelledById,
-                        principalTable: "Users",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_Bookings_Users_GuestId",
-                        column: x => x.GuestId,
-                        principalTable: "Users",
-                        principalColumn: "ID",
                         onDelete: ReferentialAction.Restrict);
                 });
 
@@ -523,16 +654,16 @@ namespace Sakan.DAL.Migrations
                 {
                     table.PrimaryKey("PK_BookingStatusHistories", x => x.Id);
                     table.ForeignKey(
+                        name: "FK_BookingStatusHistories_AspNetUsers_ChangedById",
+                        column: x => x.ChangedById,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
                         name: "FK_BookingStatusHistories_Bookings_BookingId",
                         column: x => x.BookingId,
                         principalTable: "Bookings",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_BookingStatusHistories_Users_ChangedById",
-                        column: x => x.ChangedById,
-                        principalTable: "Users",
-                        principalColumn: "ID",
                         onDelete: ReferentialAction.Restrict);
                 });
 
@@ -585,6 +716,12 @@ namespace Sakan.DAL.Migrations
                 {
                     table.PrimaryKey("PK_Disputes", x => x.Id);
                     table.ForeignKey(
+                        name: "FK_Disputes_AspNetUsers_ReportedById",
+                        column: x => x.ReportedById,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
                         name: "FK_Disputes_Bookings_BookingId",
                         column: x => x.BookingId,
                         principalTable: "Bookings",
@@ -595,12 +732,6 @@ namespace Sakan.DAL.Migrations
                         column: x => x.BookingId1,
                         principalTable: "Bookings",
                         principalColumn: "Id");
-                    table.ForeignKey(
-                        name: "FK_Disputes_Users_ReportedById",
-                        column: x => x.ReportedById,
-                        principalTable: "Users",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -630,6 +761,12 @@ namespace Sakan.DAL.Migrations
                     table.CheckConstraint("CK_HostPayout_Status", "[Status] IN ('Pending','OnHold','Paid','Cancelled','Failed')");
                     table.CheckConstraint("CK_HostPayout_Type", "[PayoutType] IN ('RentalRelease','DamageCompensation')");
                     table.ForeignKey(
+                        name: "FK_HostPayouts_AspNetUsers_HostId",
+                        column: x => x.HostId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
                         name: "FK_HostPayouts_Bookings_BookingId",
                         column: x => x.BookingId,
                         principalTable: "Bookings",
@@ -640,12 +777,6 @@ namespace Sakan.DAL.Migrations
                         column: x => x.BookingId1,
                         principalTable: "Bookings",
                         principalColumn: "Id");
-                    table.ForeignKey(
-                        name: "FK_HostPayouts_Users_HostId",
-                        column: x => x.HostId,
-                        principalTable: "Users",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -668,16 +799,16 @@ namespace Sakan.DAL.Migrations
                     table.CheckConstraint("CK_HostPenalty_Remaining", "[RemainingAmount] <= [Amount]");
                     table.CheckConstraint("CK_HostPenalty_Status", "[Status] IN ('Open','Settled','Waived')");
                     table.ForeignKey(
+                        name: "FK_HostPenalties_AspNetUsers_HostId",
+                        column: x => x.HostId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
                         name: "FK_HostPenalties_Bookings_CancelledBookingId",
                         column: x => x.CancelledBookingId,
                         principalTable: "Bookings",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_HostPenalties_Users_HostId",
-                        column: x => x.HostId,
-                        principalTable: "Users",
-                        principalColumn: "ID",
                         onDelete: ReferentialAction.Restrict);
                 });
 
@@ -808,6 +939,18 @@ namespace Sakan.DAL.Migrations
                     table.PrimaryKey("PK_UserReviews", x => x.Id);
                     table.CheckConstraint("CK_UserReview_Rating", "[Rating] BETWEEN 1 AND 5");
                     table.ForeignKey(
+                        name: "FK_UserReviews_AspNetUsers_RevieweeId",
+                        column: x => x.RevieweeId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_UserReviews_AspNetUsers_ReviewerId",
+                        column: x => x.ReviewerId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
                         name: "FK_UserReviews_Bookings_BookingId",
                         column: x => x.BookingId,
                         principalTable: "Bookings",
@@ -818,18 +961,6 @@ namespace Sakan.DAL.Migrations
                         column: x => x.BookingId1,
                         principalTable: "Bookings",
                         principalColumn: "Id");
-                    table.ForeignKey(
-                        name: "FK_UserReviews_Users_RevieweeId",
-                        column: x => x.RevieweeId,
-                        principalTable: "Users",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_UserReviews_Users_ReviewerId",
-                        column: x => x.ReviewerId,
-                        principalTable: "Users",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -848,17 +979,17 @@ namespace Sakan.DAL.Migrations
                 {
                     table.PrimaryKey("PK_Messages", x => x.Id);
                     table.ForeignKey(
+                        name: "FK_Messages_AspNetUsers_SenderId",
+                        column: x => x.SenderId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
                         name: "FK_Messages_Conversations_ConversationId",
                         column: x => x.ConversationId,
                         principalTable: "Conversations",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Messages_Users_SenderId",
-                        column: x => x.SenderId,
-                        principalTable: "Users",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -879,17 +1010,17 @@ namespace Sakan.DAL.Migrations
                 {
                     table.PrimaryKey("PK_DisputeEvidences", x => x.Id);
                     table.ForeignKey(
+                        name: "FK_DisputeEvidences_AspNetUsers_UploadedById",
+                        column: x => x.UploadedById,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
                         name: "FK_DisputeEvidences_Disputes_DisputeId",
                         column: x => x.DisputeId,
                         principalTable: "Disputes",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_DisputeEvidences_Users_UploadedById",
-                        column: x => x.UploadedById,
-                        principalTable: "Users",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -911,17 +1042,17 @@ namespace Sakan.DAL.Migrations
                 {
                     table.PrimaryKey("PK_DisputeResolutions", x => x.Id);
                     table.ForeignKey(
+                        name: "FK_DisputeResolutions_AspNetUsers_AdminId",
+                        column: x => x.AdminId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
                         name: "FK_DisputeResolutions_Disputes_DisputeId",
                         column: x => x.DisputeId,
                         principalTable: "Disputes",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_DisputeResolutions_Users_AdminId",
-                        column: x => x.AdminId,
-                        principalTable: "Users",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -973,6 +1104,12 @@ namespace Sakan.DAL.Migrations
                     table.PrimaryKey("PK_AvailabilityBlocks", x => x.Id);
                     table.CheckConstraint("CK_AvailabilityBlock_EndDate_After_StartDate", "[EndDate] > [StartDate]");
                     table.ForeignKey(
+                        name: "FK_AvailabilityBlocks_AspNetUsers_CreatedById",
+                        column: x => x.CreatedById,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
                         name: "FK_AvailabilityBlocks_Bookings_BookingId",
                         column: x => x.BookingId,
                         principalTable: "Bookings",
@@ -989,12 +1126,6 @@ namespace Sakan.DAL.Migrations
                         principalTable: "RentalUnits",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_AvailabilityBlocks_Users_CreatedById",
-                        column: x => x.CreatedById,
-                        principalTable: "Users",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -1027,6 +1158,12 @@ namespace Sakan.DAL.Migrations
                     table.CheckConstraint("CK_FinancialTransaction_Type", "[TransactionType] IN ('Authorization','AuthorizationRelease','Capture','Refund','SecurityCapture','SecurityRelease','Payout','PlatformFee','PenaltyDeduction')");
                     table.CheckConstraint("CK_FinancialTransaction_Xor", "([TransactionType] IN ('Payout','PlatformFee','PenaltyDeduction') AND [HostPayoutId] IS NOT NULL AND [PaymentAuthorizationId] IS NULL) OR ([TransactionType] NOT IN ('Payout','PlatformFee','PenaltyDeduction') AND [HostPayoutId] IS NULL AND [PaymentAuthorizationId] IS NOT NULL)");
                     table.ForeignKey(
+                        name: "FK_FinancialTransactions_AspNetUsers_InitiatedById",
+                        column: x => x.InitiatedById,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
                         name: "FK_FinancialTransactions_Bookings_BookingId",
                         column: x => x.BookingId,
                         principalTable: "Bookings",
@@ -1055,13 +1192,71 @@ namespace Sakan.DAL.Migrations
                         principalTable: "PaymentAuthorizations",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_FinancialTransactions_Users_InitiatedById",
-                        column: x => x.InitiatedById,
-                        principalTable: "Users",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Restrict);
                 });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetRoleClaims_RoleId",
+                table: "AspNetRoleClaims",
+                column: "RoleId");
+
+            migrationBuilder.CreateIndex(
+                name: "RoleNameIndex",
+                table: "AspNetRoles",
+                column: "NormalizedName",
+                unique: true,
+                filter: "[NormalizedName] IS NOT NULL");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetUserClaims_UserId",
+                table: "AspNetUserClaims",
+                column: "UserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetUserLogins_UserId",
+                table: "AspNetUserLogins",
+                column: "UserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetUserRoles_RoleId",
+                table: "AspNetUserRoles",
+                column: "RoleId");
+
+            migrationBuilder.CreateIndex(
+                name: "EmailIndex",
+                table: "AspNetUsers",
+                column: "NormalizedEmail");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetUsers_CreatedBy",
+                table: "AspNetUsers",
+                column: "CreatedBy");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetUsers_DeletedBy",
+                table: "AspNetUsers",
+                column: "DeletedBy");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetUsers_IdentityVerifiedById",
+                table: "AspNetUsers",
+                column: "IdentityVerifiedById");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetUsers_IsActive",
+                table: "AspNetUsers",
+                column: "IsActive");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetUsers_ModifiedBy",
+                table: "AspNetUsers",
+                column: "ModifiedBy");
+
+            migrationBuilder.CreateIndex(
+                name: "UserNameIndex",
+                table: "AspNetUsers",
+                column: "NormalizedUserName",
+                unique: true,
+                filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
                 name: "IX_AuditLogs_ActorId_At",
@@ -1416,42 +1611,26 @@ namespace Sakan.DAL.Migrations
                 name: "IX_UserReviews_ReviewerId",
                 table: "UserReviews",
                 column: "ReviewerId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Users_CreatedBy",
-                table: "Users",
-                column: "CreatedBy");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Users_DeletedBy",
-                table: "Users",
-                column: "DeletedBy");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Users_Email",
-                table: "Users",
-                column: "Email",
-                unique: true);
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Users_IdentityVerifiedById",
-                table: "Users",
-                column: "IdentityVerifiedById");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Users_IsActive",
-                table: "Users",
-                column: "IsActive");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Users_ModifiedBy",
-                table: "Users",
-                column: "ModifiedBy");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropTable(
+                name: "AspNetRoleClaims");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUserClaims");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUserLogins");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUserRoles");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUserTokens");
+
             migrationBuilder.DropTable(
                 name: "AuditLogs");
 
@@ -1507,6 +1686,9 @@ namespace Sakan.DAL.Migrations
                 name: "UserReviews");
 
             migrationBuilder.DropTable(
+                name: "AspNetRoles");
+
+            migrationBuilder.DropTable(
                 name: "DisputeResolutions");
 
             migrationBuilder.DropTable(
@@ -1546,7 +1728,7 @@ namespace Sakan.DAL.Migrations
                 name: "Properties");
 
             migrationBuilder.DropTable(
-                name: "Users");
+                name: "AspNetUsers");
         }
     }
 }

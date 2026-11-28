@@ -18,7 +18,7 @@ namespace Sakan.DAL.Repositories.Implementaion
         {
             try
             {
-                var user = _db.Users.AsNoTracking().FirstOrDefault(u => u.ID == id);
+                var user = _db.Users.AsNoTracking().FirstOrDefault(u => u.Id == id);
                 if (user == null)
                     return (false, "User not found.", null);
 
@@ -61,7 +61,7 @@ namespace Sakan.DAL.Repositories.Implementaion
                     var t = term.Trim();
                     query = query.Where(u => u.FullName.Contains(t)
                                           || u.DisplayName.Contains(t)
-                                          || u.Email.Contains(t));
+                                          || u.Email!.Contains(t));
                 }
 
                 if (page < 1) page = 1;
@@ -70,7 +70,7 @@ namespace Sakan.DAL.Repositories.Implementaion
 
                 var total = query.Count();
                 var list = query
-                    .OrderBy(u => u.FullName).ThenBy(u => u.ID)
+                    .OrderBy(u => u.FullName).ThenBy(u => u.Id)
                     .Skip((page - 1) * pageSize).Take(pageSize)
                     .ToList();
 
@@ -82,34 +82,14 @@ namespace Sakan.DAL.Repositories.Implementaion
             }
         }
 
-        public (bool Success, string Message) Add(ApplicationUser user)
-        {
-            try
-            {
-                if (_db.Users.Any(u => u.Email == user.Email))
-                    return (false, "Email is already registered.");
-
-                _db.Users.Add(user);
-                _db.SaveChanges();
-                _db.ChangeTracker.Clear();
-                return (true, "User created.");
-            }
-            catch (Exception ex)
-            {
-                _db.ChangeTracker.Clear();
-                return (false, "Database error: " + ex.Message);
-            }
-        }
-
         public (bool Success, string Message) Update(ApplicationUser user)
         {
             try
             {
-                var existing = _db.Users.Find(user.ID);
+                var existing = _db.Users.Find(user.Id);
                 if (existing == null)
                     return (false, "User not found.");
 
-                // Copies the normal columns only (navigation properties are ignored).
                 _db.Entry(existing).CurrentValues.SetValues(user);
                 _db.SaveChanges();
                 _db.ChangeTracker.Clear();

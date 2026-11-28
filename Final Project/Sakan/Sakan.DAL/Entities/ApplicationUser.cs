@@ -1,18 +1,12 @@
-﻿using Sakan.DAL.Enums.ApplicationUser;
-namespace Sakan.DAL.Entities
+﻿using Microsoft.AspNetCore.Identity;
+using Sakan.DAL.Enums.ApplicationUser;
 
+namespace Sakan.DAL.Entities
 {
-    public class ApplicationUser
+    public class ApplicationUser : IdentityUser
     {
-        public string ID { get; set; } = Guid.NewGuid().ToString();
         public string FullName { get; set; } = string.Empty;
         public string DisplayName { get; set; } = string.Empty;
-        public string Email { get; set; } = string.Empty;
-        public string? PhoneNumber { get; set; }
-
-        // Hashed password only. The plain password is never stored.
-        public string PasswordHash { get; set; } = string.Empty;
-
         public Gender? Gender { get; set; }
         public string? ProfileImageKey { get; set; }
         public DateTime? IdentityVerifiedAt { get; set; }

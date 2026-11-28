@@ -1,3 +1,5 @@
+using Sakan.DAL;
+
 namespace Sakan.PL
 {
     public class Program
@@ -6,13 +8,22 @@ namespace Sakan.PL
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            // Per-developer overrides (git-ignored), e.g. a different connection string.
+            //builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: true);
+
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddDataAccess(builder.Configuration);   // DbContext + Identity + repositories
+            // builder.Services.AddBusinessLogic();                  // BLL services (next step)
 
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
-            if (!app.Environment.IsDevelopment())
+            if (app.Environment.IsDevelopment())
+            {
+                app.Services.InitializeDatabase();   // apply migrations + seed roles and admin
+            }
+            else
             {
                 app.UseExceptionHandler("/Home/Error");
                 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
@@ -22,9 +33,17 @@ namespace Sakan.PL
             app.UseHttpsRedirection();
             app.UseRouting();
 
+            app.UseAuthentication();   // must come before UseAuthorization
             app.UseAuthorization();
 
             app.MapStaticAssets();
+
+            // Areas (the Admin area) must be mapped before the default route.
+            app.MapControllerRoute(
+                name: "areas",
+                pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}")
+                .WithStaticAssets();
+
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")

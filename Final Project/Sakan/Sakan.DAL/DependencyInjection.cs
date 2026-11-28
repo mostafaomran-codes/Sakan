@@ -1,0 +1,52 @@
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Sakan.DAL.DataBase;
+using Sakan.DAL.Entities;
+using Sakan.DAL.Repositories.Abstraction;
+using Sakan.DAL.Repositories.Implementaion;
+
+namespace Sakan.DAL
+{
+    public static class DependencyInjection
+    {
+        public static IServiceCollection AddDataAccess(this IServiceCollection services, IConfiguration configuration)
+        {
+            var connectionString = configuration.GetConnectionString("DefaultConnection")
+                ?? throw new InvalidOperationException("Connection string 'DefaultConnection' was not found in appsettings.");
+
+            services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
+
+            services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+            {
+                options.User.RequireUniqueEmail = true;
+                options.Password.RequiredLength = 8;
+            })
+                .AddEntityFrameworkStores<ApplicationDbContext>()
+                .AddDefaultTokenProviders();
+
+            services.ConfigureApplicationCookie(options =>
+            {
+                options.LoginPath = "/Account/Login";
+                options.AccessDeniedPath = "/Account/AccessDenied";
+            });
+
+            // ----- M1 -----
+            services.AddScoped<IApplicationUserRepo, ApplicationUserRepo>();
+            services.AddScoped<IIdentityVerificationRepo, IdentityVerificationRepo>();
+            services.AddScoped<IPaymentMethodRepo, PaymentMethodRepo>();
+            services.AddScoped<IAuditLogRepo, AuditLogRepo>();
+
+            // ----- M2 (add your repos here) -----
+
+            // ----- M3 (add your repos here) -----
+
+            // ----- M4 (add your repos here) -----
+
+            // ----- M5 (add your repos here) -----
+
+            return services;
+        }
+    }
+}
